@@ -1,0 +1,23 @@
+CREATE TABLE notas (
+    id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    nota INTEGER
+);
+
+CREATE OR REPLACE FUNCTION media_sem_0
+RETURN INTEGER AS
+    x INTEGER;
+BEGIN
+    SELECT AVG(nota) INTO x
+    FROM notas
+    WHERE nota <> 0;
+
+    RETURN X;
+END;
+
+SELECT media_sem_0()
+FROM notas;
+
+SELECT AVG(nota)
+FROM notas
+WHERE nota <> 0;
+
